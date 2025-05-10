@@ -1,0 +1,47 @@
+/* JetBrains Mono site-wide font, same as mydocs */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: local("JetBrains Mono"), local("JetBrainsMono"),
+       url("/fonts/jetbrains-mono/JetBrainsMono[wght].woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: local("JetBrains Mono Italic"), local("JetBrainsMono-Italic"),
+       url("/fonts/jetbrains-mono/JetBrainsMono-Italic[wght].woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Use clean system sans for body text (Hextra default look) */
+html, body, .content, .prose {
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif !important;
+  letter-spacing: 0;
+  word-spacing: normal;
+}
+
+/* Keep monospace only where appropriate */
+code, kbd, samp, pre { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace !important; }
+
+/* Make hero heading use solid current color (override gradient transparent) */
+.hextra-hero h1 { color: inherit !important; }
+
+/* Navbar: make Portfolio link a subtle outline pill */
+.hextra-nav-container a[title="Portfolio"] {
+  padding: 0.375rem 0.75rem !important; /* px-3 py-1.5 */
+  border-radius: 9999px !important;     /* rounded-full */
+  border: 1px solid rgb(203 213 225) !important; /* gray-300 */
+  font-weight: 600;
+}
+html.dark .hextra-nav-container a[title="Portfolio"] {
+  border-color: rgb(82 82 82) !important; /* neutral-700 */
+}
+.hextra-nav-container a[title="Portfolio"]:hover {
+  background: rgb(0 0 0 / 0.05) !important; /* light hover */
+}
+html.dark .hextra-nav-container a[title="Portfolio"]:hover {
+  background: rgb(255 255 255 / 0.08) !important; /* dark hover */
+}
