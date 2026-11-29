@@ -1,0 +1,53 @@
+version: 2.1
+
+jobs:
+  build:
+    docker:
+      - image: cimg/go:1.22
+    environment:
+      HUGO_VERSION: 0.131.0
+    steps:
+      - checkout
+      - run:
+          name: Install Hugo (extended)
+          command: |
+            curl -fsSL -o /tmp/hugo.deb \
+              https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb
+            sudo dpkg -i /tmp/hugo.deb
+      - run:
+          name: Resolve Hugo modules
+          command: hugo mod get
+      - run:
+          name: Build site
+          command: hugo --minify
+      - persist_to_workspace:
+          root: .
+          paths:
+            - public
+
+  deploy:
+    docker:
+      - image: cimg/node:20.17
+    steps:
+      - attach_workspace:
+          at: .
+      - run:
+          name: Install Wrangler
+          command: npm i -g wrangler
+      - run:
+          name: Deploy to Cloudflare Pages
+          command: |
+            wrangler pages deploy public \
+              --project-name "$CF_PAGES_PROJECT" \
+              --branch "${CIRCLE_BRANCH}" \
+              --account-id "$CLOUDFLARE_ACCOUNT_ID"
+
+workflows:
+  deploy_site:
+    jobs:
+      - build
+      - deploy:
+          requires: [build]
+          filters:
+            branches:
+              only: main
