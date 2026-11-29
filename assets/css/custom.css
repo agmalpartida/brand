@@ -1,0 +1,26 @@
+/* JetBrains Mono site-wide font, same as mydocs */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: local("JetBrains Mono"), local("JetBrainsMono"),
+       url("/fonts/jetbrains-mono/JetBrainsMono[wght].woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: local("JetBrains Mono Italic"), local("JetBrainsMono-Italic"),
+       url("/fonts/jetbrains-mono/JetBrainsMono-Italic[wght].woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+html, body, .content, .prose {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace !important;
+  letter-spacing: 0.005em;
+  word-spacing: 0.02em;
+}
+
+/* Make hero heading use solid current color (override gradient transparent) */
+.hextra-hero h1 { color: inherit !important; }

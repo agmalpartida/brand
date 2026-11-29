@@ -10,7 +10,7 @@ title = "Alberto Gálvez"
 
 [params]
   [params.navbar]
-    displayTitle = true
+    displayTitle = false
   [params.page]
     width = "normal"
   [params.footer]

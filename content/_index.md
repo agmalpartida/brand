@@ -1,12 +1,12 @@
-+++
-title = "Home"
-+++
+---
+title: ""
+---
 
 {{< hextra/hero-container >}}
-  {{< hextra/hero-headline >}}Alberto Gálvez{{< /hextra/hero-headline >}}
-  {{< hextra/hero-subtitle >}}Cloud, Kubernetes, and AI architect. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curate resilient, observable platforms with secure-by-default patterns.{{< /hextra/hero-subtitle >}}
-  {{< hextra/hero-button text="View Portfolio" link="/portfolio/" >}}
-  {{< hextra/hero-button text="LinkedIn" link="https://www.linkedin.com/in/agmalpartida/" >}}
+  {{< hextra/hero-headline style="color: currentColor" >}}Alberto Gálvez{{< /hextra/hero-headline >}}
+  {{< hextra/hero-subtitle >}}Infrastructure/DevOps professional with extensive experience in Linux, containers, and cloud platforms (AWS, GCP, Azure, DigitalOcean, OVHcloud). I have led DevOps transformations, designed resilient platforms, and automated software delivery and the operation of mission-critical services. Certified RHCSA/RHCE, LPIC-1/2, CKAD, and AWS Solutions Architect. Focused on reliability, security (PCI, ISO 27001), and continuous delivery.{{< /hextra/hero-subtitle >}}
+  {{< hextra/hero-button icon="briefcase" text="View Portfolio" link="/portfolio/" >}}
+  {{< hextra/hero-button icon="linkedin" text="LinkedIn" link="https://www.linkedin.com/in/agmalpartida/" >}}
   {{< hextra/hero-badge >}}Open to collaborations{{< /hextra/hero-badge >}}
 {{< /hextra/hero-container >}}
 
