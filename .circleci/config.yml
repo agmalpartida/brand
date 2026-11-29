@@ -50,7 +50,8 @@ jobs:
               --project-name "$CF_PAGES_PROJECT" \
               --branch "${CIRCLE_BRANCH}" \
               --commit-hash "${CIRCLE_SHA1}" \
-              --commit-message "CircleCI ${CIRCLE_SHA1}"
+              --commit-message "CircleCI ${CIRCLE_SHA1}" \
+              --commit-dirty=true
 
 workflows:
   deploy_site:
