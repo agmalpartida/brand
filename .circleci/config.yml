@@ -39,7 +39,7 @@ jobs:
           at: .
       - run:
           name: Install wrangler (global)
-          command: sudo npm i -g wrangler@latest
+          command: sudo npm i -g wrangler@3
       - run:
           name: Deploy to Cloudflare Pages
           command: |
