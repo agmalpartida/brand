@@ -40,10 +40,13 @@ jobs:
       - run:
           name: Deploy to Cloudflare Pages
           command: |
+            if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "CLOUDFLARE_API_TOKEN is not set in CircleCI Project Settings"; exit 1; fi
             wrangler --version
             wrangler pages deploy public \
               --project-name "$CF_PAGES_PROJECT" \
-              --branch "${CIRCLE_BRANCH}"
+              --branch "${CIRCLE_BRANCH}" \
+              --commit-hash "${CIRCLE_SHA1}" \
+              --commit-message "CircleCI ${CIRCLE_SHA1}"
 
 workflows:
   deploy_site:
