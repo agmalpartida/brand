@@ -13,6 +13,7 @@ title: ""
 {{< /hextra/hero-container >}}
 
 {{< hextra/feature-grid >}}
+  {{< hextra/feature-card title="Homelab" subtitle="Self-hosted projects" href="/homelab/" >}}
   {{< hextra/feature-card title="Architecture Demos" subtitle="Sample designs & write-ups" href="/portfolio/" >}}
   {{< hextra/feature-card title="GitHub" subtitle="Projects and code" href="https://github.com/agmalpartida" >}}
   {{< hextra/feature-card title="Contact" subtitle="Best via LinkedIn" href="https://www.linkedin.com/in/agmalpartida/" >}}

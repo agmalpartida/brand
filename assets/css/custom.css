@@ -28,3 +28,20 @@ code, kbd, samp, pre { font-family: "JetBrains Mono", ui-monospace, SFMono-Regul
 
 /* Make hero heading use solid current color (override gradient transparent) */
 .hextra-hero h1 { color: inherit !important; }
+
+/* Navbar: make Portfolio link a subtle outline pill */
+.hextra-nav-container a[title="Portfolio"] {
+  padding: 0.375rem 0.75rem !important; /* px-3 py-1.5 */
+  border-radius: 9999px !important;     /* rounded-full */
+  border: 1px solid rgb(203 213 225) !important; /* gray-300 */
+  font-weight: 600;
+}
+html.dark .hextra-nav-container a[title="Portfolio"] {
+  border-color: rgb(82 82 82) !important; /* neutral-700 */
+}
+.hextra-nav-container a[title="Portfolio"]:hover {
+  background: rgb(0 0 0 / 0.05) !important; /* light hover */
+}
+html.dark .hextra-nav-container a[title="Portfolio"]:hover {
+  background: rgb(255 255 255 / 0.08) !important; /* dark hover */
+}

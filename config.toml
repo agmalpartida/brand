@@ -21,7 +21,20 @@ title = "Alberto Gálvez"
   [[menu.main]]
     name = "Portfolio"
     url = "/portfolio/"
+    identifier = "portfolio"
     weight = 10
+    [menu.main.params]
+      type = "link"
+      icon = "briefcase"
+
+  [[menu.main]]
+    name = "Homelab"
+    url = "/homelab/"
+    identifier = "homelab"
+    weight = 20
+    [menu.main.params]
+      type = "link"
+      icon = "chip"
 
   [[menu.main]]
     name = "GitHub"
