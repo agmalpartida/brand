@@ -31,6 +31,9 @@ jobs:
   deploy:
     docker:
       - image: cimg/node:22.12
+    environment:
+      WRANGLER_NON_INTERACTIVE: "true"
+      CI: "true"
     steps:
       - attach_workspace:
           at: .
