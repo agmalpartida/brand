@@ -64,6 +64,47 @@ Example usage in content/_index.md:
 hugo --minify
 ```
 
+## CI/CD — CircleCI → Cloudflare Pages (custom domain)
+
+Flow:
+```
+Developer ── git push (main)
+      │
+      v
+GitHub repo  ─────────────▶  CircleCI workflow (deploy_site)
+                               ├─ build (cimg/go:1.22)
+                               │    - Install Hugo 0.168.0 (extended)
+                               │    - hugo mod get && hugo --minify
+                               │    - Persist public/
+                               └─ deploy (cimg/node:22.12)
+                                    - sudo npm i -g wrangler
+                                    - wrangler pages deploy public \
+                                      --project-name "$CF_PAGES_PROJECT" \
+                                      --branch "$CIRCLE_BRANCH" \
+                                      --commit-hash "$CIRCLE_SHA1"
+                                              │
+                                              v
+                                   Cloudflare Pages project
+                                              │
+                                              v
+                                   albertogalvez.com (custom domain)
+                                   CNAME → your pages.dev hostname
+```
+
+Setup:
+1) Cloudflare Pages project: create once in Cloudflare; attach your custom domain (albertogalvez.com).
+2) Cloudflare API Token: scope Pages:Edit (and Account:Read). Copy token value.
+3) CircleCI Project → Settings → Environment Variables:
+   - CF_PAGES_PROJECT = your Pages project name
+   - CLOUDFLARE_API_TOKEN = <token>
+   - (Optional) CLOUDFLARE_ACCOUNT_ID = <account id> (not required by wrangler pages deploy)
+4) CircleCI runs on pushes to main. To test:
+   - git commit --allow-empty -m "ci: test deploy" && git push origin main
+
+Notes:
+- Non‑interactive deploy is enforced (WRANGLER_NON_INTERACTIVE=true).
+- We use wrangler v4.x; no --account-id flag is needed for Pages deploys.
+- Production = main branch; other branches deploy as preview environments.
 Docker image (example):
 
 ```bash
