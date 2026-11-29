@@ -30,10 +30,13 @@ jobs:
 
   deploy:
     docker:
-      - image: ghcr.io/cloudflare/wrangler:3
+      - image: cimg/node:20.19
     steps:
       - attach_workspace:
           at: .
+      - run:
+          name: Install wrangler (global)
+          command: sudo npm i -g wrangler@latest
       - run:
           name: Deploy to Cloudflare Pages
           command: |
