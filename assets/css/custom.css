@@ -45,3 +45,8 @@ html.dark .hextra-nav-container a[title="Portfolio"] {
 html.dark .hextra-nav-container a[title="Portfolio"]:hover {
   background: rgb(255 255 255 / 0.08) !important; /* dark hover */
 }
+
+/* Expand content to eliminate side gutters */
+:root {
+  --hextra-max-content-width: 100%;
+}
