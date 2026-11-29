@@ -1,6 +1,7 @@
 ---
-Title: "Kubernetes Platform for ML/AI"
+title: "Kubernetes Platform for ML/AI"
 date: 2026-11-29
+draft: false
 categories:
   - kubernetes
 tags:
