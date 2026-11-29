@@ -1,0 +1,5 @@
+{{/* Custom navbar title: show a Home icon linking to the landing page */}}
+<a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="{{ .Site.Home.RelPermalink }}" title="Home">
+  {{ partial "utils/icon.html" (dict "name" "home" "attributes" "height=20") }}
+  <span class="hx:sr-only">Home</span>
+</a>
