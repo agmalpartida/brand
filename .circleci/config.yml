@@ -46,14 +46,15 @@ jobs:
             if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "CLOUDFLARE_API_TOKEN is not set in CircleCI Project Settings"; exit 1; fi
             if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "CLOUDFLARE_ACCOUNT_ID is not set in CircleCI Project Settings"; exit 1; fi
             if [ -z "$CF_PAGES_PROJECT" ]; then echo "CF_PAGES_PROJECT is not set in CircleCI Project Settings"; exit 1; fi
+            # Sanitize: lowercase, replace non-alphanumeric/dash with dash, strip leading/trailing dashes, cap at 58 chars
+            PROJECT=$(echo "$CF_PAGES_PROJECT" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9-]/-/g' | sed 's/^-*//' | sed 's/-*$//' | cut -c1-58)
             wrangler --version
-            wrangler pages project create "$CF_PAGES_PROJECT" || true
+            wrangler pages project create "$PROJECT" || true
             wrangler pages deploy public \
-              --project-name "$CF_PAGES_PROJECT" \
+              --project-name "$PROJECT" \
               --branch "${CIRCLE_BRANCH}" \
               --commit-hash "${CIRCLE_SHA1}" \
-              --commit-message "CircleCI ${CIRCLE_SHA1}" \
-              --account-id "$CLOUDFLARE_ACCOUNT_ID"
+              --commit-message "CircleCI ${CIRCLE_SHA1}"
 
 workflows:
   deploy_site:
