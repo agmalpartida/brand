@@ -44,8 +44,7 @@ jobs:
           name: Deploy to Cloudflare Pages
           command: |
             if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "CLOUDFLARE_API_TOKEN is not set in CircleCI Project Settings"; exit 1; fi
-            if [ -z "$CF_ACCOUNT_ID" ]; then echo "CF_ACCOUNT_ID is not set in CircleCI Project Settings"; exit 1; fi
-            export CLOUDFLARE_ACCOUNT_ID=$CF_ACCOUNT_ID
+            if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "CLOUDFLARE_ACCOUNT_ID is not set in CircleCI Project Settings"; exit 1; fi
             wrangler --version
             wrangler pages deploy public \
               --project-name "$CF_PAGES_PROJECT" \
