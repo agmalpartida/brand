@@ -27,13 +27,13 @@ jobs:
 
   deploy:
     docker:
-      - image: cimg/node:20.17
+      - image: cimg/node:20.18
     steps:
       - attach_workspace:
           at: .
       - run:
           name: Install Wrangler
-          command: npm i -g wrangler
+          command: sudo npm i -g wrangler
       - run:
           name: Deploy to Cloudflare Pages
           command: |
