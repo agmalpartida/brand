@@ -6,3 +6,5 @@
 # Footer
 - id: poweredBy # Accepts HTML
   translation: "{{ .Site.LastChange }}"
+- id: copyright
+  translation: "© 2026"
