@@ -43,8 +43,7 @@ jobs:
             wrangler --version
             wrangler pages deploy public \
               --project-name "$CF_PAGES_PROJECT" \
-              --branch "${CIRCLE_BRANCH}" \
-              --account-id "$CLOUDFLARE_ACCOUNT_ID"
+              --branch "${CIRCLE_BRANCH}"
 
 workflows:
   deploy_site:
