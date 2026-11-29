@@ -34,6 +34,7 @@ jobs:
     environment:
       WRANGLER_NON_INTERACTIVE: "true"
       CI: "true"
+      CLOUDFLARE_ACCOUNT_ID: $CF_ACCOUNT_ID
     steps:
       - attach_workspace:
           at: .
@@ -47,7 +48,6 @@ jobs:
             wrangler --version
             wrangler pages deploy public \
               --project-name "$CF_PAGES_PROJECT" \
-              --account-id "${CF_ACCOUNT_ID}" \
               --branch "${CIRCLE_BRANCH}" \
               --commit-hash "${CIRCLE_SHA1}" \
               --commit-message "CircleCI ${CIRCLE_SHA1}"
