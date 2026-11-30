@@ -1,6 +1,6 @@
 ---
 title: "Kubernetes HA with Ceph Storage"
-date: 2026-11-29
+date: 2026-11-30
 draft: false
 categories:
   - kubernetes

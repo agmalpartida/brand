@@ -17,6 +17,10 @@ showActions: false
 
 On-premise Kubernetes architecture designed to serve AI models (LLMs) with GPU isolation, a sidecar-less service mesh, and full observability decoupled from the cluster.
 
+![k8s-inference-platform](assets/kubernetes-platform-ai-on-premise_2026-11-29_15-32-22.png)
+
+---
+
 ## Ingress and Networking
 
 - **Edge**: external HTTPS traffic enters through a **Gateway API** (GatewayClass `istio`) and is routed via `HTTPRoute` / `GRPCRoute` to applications and inference endpoints.
@@ -40,5 +44,3 @@ On-premise Kubernetes architecture designed to serve AI models (LLMs) with GPU i
   - **Loki** for logs and **Tempo** for traces.
   - **OTel Collector** (OTLP:4318) receives telemetry from applications and the mesh.
   - **Grafana** unifies metrics, logs, and traces.
-
-![k8s-inference-platform](assets/kubernetes-platform-ai-on-premise_2026-11-29_15-32-22.png)
