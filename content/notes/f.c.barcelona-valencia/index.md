@@ -21,7 +21,7 @@ slug = "fcbarcelona-valencia"
 
 ## We are going to Spotify Camp Nou!
 
-Because of your wonderful scores at school, on **Saturday 30 January 2027** we are going to watch the match:
+Because of your ❤️ wonderful scores at school, on **Saturday 30 January 2027** we are going to watch the match:
 
 <div align="center" style="display:flex;align-items:center;justify-content:center;gap:2rem;margin:2rem 0;">
   <img src="barcelona.svg" alt="F.C. Barcelona crest" width="120" />
