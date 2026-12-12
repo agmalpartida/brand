@@ -19,7 +19,7 @@ A compact 9U rack cabinet (Rackmatic) standing on the floor, running a Kubernete
 | Core switch      | Ubiquiti UniFi Switch 24                                      | Main LAN switching (patch panel fed)       |
 | Access switch    | Ubiquiti UniFi Switch Mini Flex                               | Uplink for Wi-Fi access points             |
 | Wi-Fi            | 2x UniFi Access Points                                        | Indoor Wi-Fi coverage                      |
-| Outdoor Wi-Fi    | Ubiquiti Spain LOCOM2                                         | Outdoor coverage                           |
+| Outdoor Wi-Fi    | Ubiquiti LOCOM2                                               | Outdoor coverage                           |
 | Compute          | Turing Pi cluster board + 4x Raspberry Pi CM4 (8 GB RAM each) | Kubernetes cluster                         |
 | Storage          | Asustor Lockerstor 2 AS6602T (2-bay NAS)                      | NFS storage for the cluster                |
 | Power            | APC Back-UPS Pro BR900G-GR                                    | UPS protection                             |
