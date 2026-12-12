@@ -46,6 +46,24 @@ html.dark .hextra-nav-container a[title="Portfolio"]:hover {
   background: rgb(255 255 255 / 0.08) !important; /* dark hover */
 }
 
+/* LinkedIn social icon: brand blue glyph on white (letters are cutouts, so white shows through) */
+.hextra-nav-container a[title="LinkedIn"] {
+  color: #0A66C2 !important;
+}
+.hextra-nav-container a[title="LinkedIn"]:hover {
+  color: #004182 !important;
+}
+html.dark .hextra-nav-container a[title="LinkedIn"] {
+  color: #4CA3E8 !important;
+}
+html.dark .hextra-nav-container a[title="LinkedIn"]:hover {
+  color: #70B5F9 !important;
+}
+.hextra-nav-container a[title="LinkedIn"] svg {
+  background: #f3f4f6 !important;
+  border-radius: 2px;
+}
+
 /* Expand content to eliminate side gutters */
 :root {
   --hextra-max-content-width: 100%;
