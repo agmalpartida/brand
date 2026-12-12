@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+slug="${1:?usage: bin/note <slug>}"
+file="content/notes/${slug}.md"
+
+if [ -e "$file" ]; then
+  echo "error: $file already exists" >&2
+  exit 1
+fi
+
+hugo new content --kind notes "notes/${slug}.md" >/dev/null
+
+base="${HUGO_BASEURL:-https://albertogalvez.com/}"
+echo "created: $file"
+echo "share:   ${base%/}/notes/${slug}/"
