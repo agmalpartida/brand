@@ -11,7 +11,7 @@ title: ""
 {{< /hextra/hero-container >}}
 
 {{< hextra/feature-grid >}}
-{{< hextra/feature-card title="Architecture Demos" subtitle="" link="/portfolio/" >}}
+{{< hextra/feature-card title="Architecture Demos" subtitle="Sample designs & write-ups" link="/portfolio/" >}}
 {{< hextra/feature-card title="GitHub" subtitle="Projects and code" link="https://github.com/agmalpartida" >}}
 {{< hextra/feature-card title="Contact" subtitle="Best via LinkedIn" link="https://www.linkedin.com/in/agmalpartida/" >}}
 {{< /hextra/feature-grid >}}
