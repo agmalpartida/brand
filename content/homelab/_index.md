@@ -9,7 +9,11 @@ layout = "list"
 
 A compact 9U rack cabinet (Rackmatic) standing on the floor, running a Kubernetes cluster on Raspberry Pi, NFS-backed storage, and a fully segmented UniFi network.
 
-![rack](assets/proxmox-cluster_2026-12-12_16-56-21.png)
+![rack](assets/_index_2026-12-12_16-56-21.png)
+
+Low energy consumption
+
+![energy](assets/_index_2026-12-13_08-26-59.png)
 
 ## Hardware
 
