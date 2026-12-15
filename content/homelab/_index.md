@@ -13,7 +13,7 @@ A compact 9U rack cabinet (Rackmatic) standing on the floor, running a Kubernete
 
 Low energy consumption
 
-![energy](assets/_index_2026-12-13_08-26-59.png)
+![energy](assets/_index_2026-12-15_09-39-46.png)
 
 ## Hardware
 
