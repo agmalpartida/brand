@@ -16,4 +16,5 @@ layout = "list"
 {{< hextra/feature-card title="Kubernetes High Availability on-premises" subtitle="" link="/portfolio/kubernetes-ha-ceph/" >}}
 {{< hextra/feature-card title="Kubernetes AI Inference Platform on-premises" subtitle="" link="/portfolio/kubernetes-ai/" >}}
 {{< hextra/feature-card title="PostgresSQL backup incremental" subtitle="" link="/portfolio/postgresql-backup/" >}}
+{{< hextra/feature-card title="AWS - CRM Platform" subtitle="" link="/portfolio/aws-ecs/" >}}
 {{< /hextra/feature-grid >}}
