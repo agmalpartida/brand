@@ -5,9 +5,9 @@ summary = "Traefik Gateway API on Kubernetes (k3s): public apps through Cloudfla
 tags = ["homelab","kubernetes","cloudflare","traefik","gateway-api","observability","grafana","prometheus","loki"]
 +++
 
-Public traffic arrives at the Cloudflare edge, travels down the shared tunnel and reaches the home network through the UDM Pro. The `cloudflared` replicas that open the tunnel are deployed inside Kubernetes (namespace `cloudflared`); lab traffic also passes through the UDM Pro and stays on the LAN.
+Public traffic arrives at the Cloudflare edge, travels down the shared tunnel and reaches the home network through the UDM Pro. The entry point into Kubernetes is the Gateway API; the `cloudflared` replicas are ordinary Kubernetes services (namespace `cloudflared`) behind it. Lab traffic also passes through the UDM Pro and stays on the LAN.
 
-![Architecture](./assets/kubernetes.png)
+![architecture](assets/architecture_2026-12-21_09-32-52.png)
 
 The diagram is read top to bottom: users, the two entry paths, edge routing, workloads, and finally storage, database and observability.
 
@@ -15,15 +15,15 @@ The diagram is read top to bottom: users, the two entry paths, edge routing, wor
 
 | Scope       | Hostnames                     | Path                                                                                   | TLS                                      |
 | ----------- | ----------------------------- | -------------------------------------------------------------------------------------- | ---------------------------------------- |
-| Public apps | `<app>.albertogalvez.com`     | Internet -> Cloudflare edge -> tunnel -> UDM Pro -> cloudflared x2 (Kubernetes) -> Gateway `websecure` -> pods | Cloudflare edge certificate              |
+| Public apps | `<app>.albertogalvez.com`     | Internet -> Cloudflare edge -> tunnel -> UDM Pro -> Gateway `websecure` (entry point) -> cloudflared x2 (Kubernetes services) -> pods | Cloudflare edge certificate              |
 | Lab apps    | `<app>.lab.albertogalvez.com` | LAN -> UDM Pro -> `192.168.1.71` -> Gateway `websecure` -> pods                        | Let's Encrypt wildcard from cert-manager |
 
 ### Public apps
 
 - **Cloudflare edge** terminates TLS for `*.albertogalvez.com`; the DNS zone lives only on Cloudflare and no ports are opened at home.
-- A single **Cloudflare Tunnel** is initiated outbound from inside the cluster by two **cloudflared** replicas (`cloudflared #1`, `cloudflared #2`), deployed in Kubernetes (namespace `cloudflared`).
-- Tunnel traffic reaches the home network through the **UDM Pro** (NAT/firewall); the `cloudflared` pods (Kubernetes workloads, namespace `cloudflared`) receive it and forward it to the Gateway's `websecure` listener (`https://traefik.default.svc.cluster.local:443`, preserving host/SNI).
-- The Gateway routes by hostname to the public apps; a few hostnames are pointed directly at their cluster Services.
+- A single **Cloudflare Tunnel** is initiated outbound from inside the cluster by two **cloudflared** replicas (`cloudflared #1`, `cloudflared #2`), deployed as Kubernetes services in namespace `cloudflared`.
+- Tunnel traffic reaches the home network through the **UDM Pro** (NAT/firewall) and enters Kubernetes through the Gateway's `websecure` listener — the cluster entry point.
+- Behind the Gateway sit the **cloudflared** services, which forward public hostnames to the app Services; a few hostnames are pointed directly at their cluster Services.
 
 ### Lab apps
 
@@ -43,7 +43,7 @@ There is a single **Gateway** (`traefik-gateway` in namespace `default`) impleme
 ## Workloads & Services
 
 - The Kubernetes (k3s) cluster runs on three nodes at `192.168.1.71`, `192.168.1.72` and `192.168.1.73`; `192.168.1.71` is the Traefik load-balancer IP reachable from the LAN.
-- Both **cloudflared** replicas (namespace `cloudflared`) and the **Traefik Gateway** (namespace `default`) run inside this Kubernetes cluster.
+- The **Gateway API** (`traefik-gateway`, namespace `default`) is the entry point into the cluster; the **cloudflared** replicas (namespace `cloudflared`) are Kubernetes services behind it.
 - Gateway `HTTPRoute`s route to Kubernetes **Services**, which fan out to application **pods** (public and lab apps deployed with Helm, Kustomize or plain YAML).
 - **Nexus** acts as the private registry feeding the workloads.
 
