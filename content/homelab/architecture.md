@@ -5,7 +5,7 @@ summary = "Traefik Gateway API on Kubernetes (k3s): public apps through Cloudfla
 tags = ["homelab","kubernetes","cloudflare","traefik","gateway-api","observability","grafana","prometheus","loki"]
 +++
 
-All user traffic, both public and lab, enters through the UDM Pro. Public traffic then reaches a shared Cloudflare tunnel whose `cloudflared` replicas are deployed inside Kubernetes (namespace `cloudflared`) and open the tunnel from the inside; lab traffic stays on the LAN.
+Public traffic arrives at the Cloudflare edge, travels down the shared tunnel and reaches the home network through the UDM Pro. The `cloudflared` replicas that open the tunnel are deployed inside Kubernetes (namespace `cloudflared`); lab traffic also passes through the UDM Pro and stays on the LAN.
 
 ![Architecture](./assets/kubernetes.png)
 
@@ -15,19 +15,19 @@ The diagram is read top to bottom: users, the two entry paths, edge routing, wor
 
 | Scope       | Hostnames                     | Path                                                                                   | TLS                                      |
 | ----------- | ----------------------------- | -------------------------------------------------------------------------------------- | ---------------------------------------- |
-| Public apps | `<app>.albertogalvez.com`     | Users -> UDM Pro -> Cloudflare edge -> tunnel -> cloudflared x2 (Kubernetes) -> Gateway `websecure` -> pods | Cloudflare edge certificate              |
+| Public apps | `<app>.albertogalvez.com`     | Internet -> Cloudflare edge -> tunnel -> UDM Pro -> cloudflared x2 (Kubernetes) -> Gateway `websecure` -> pods | Cloudflare edge certificate              |
 | Lab apps    | `<app>.lab.albertogalvez.com` | LAN -> UDM Pro -> `192.168.1.71` -> Gateway `websecure` -> pods                        | Let's Encrypt wildcard from cert-manager |
 
 ### Public apps
 
-- **UDM Pro** (UniFi Dream Machine Pro) routes and NATs all traffic, public and lab; public requests pass through it as well.
 - **Cloudflare edge** terminates TLS for `*.albertogalvez.com`; the DNS zone lives only on Cloudflare and no ports are opened at home.
 - A single **Cloudflare Tunnel** is initiated outbound from inside the cluster by two **cloudflared** replicas (`cloudflared #1`, `cloudflared #2`), deployed in Kubernetes (namespace `cloudflared`).
-- The tunnel forwards traffic to the Gateway's `websecure` listener (`https://traefik.default.svc.cluster.local:443`, preserving host/SNI), which routes by hostname to the public apps; a few hostnames are pointed directly at their cluster Services.
+- Tunnel traffic reaches the home network through the **UDM Pro** (NAT/firewall); the `cloudflared` pods (Kubernetes workloads, namespace `cloudflared`) receive it and forward it to the Gateway's `websecure` listener (`https://traefik.default.svc.cluster.local:443`, preserving host/SNI).
+- The Gateway routes by hostname to the public apps; a few hostnames are pointed directly at their cluster Services.
 
 ### Lab apps
 
-- **UDM Pro** handles NAT, firewall and DNS for the LAN. Clients reach the Gateway at `192.168.1.71` over HTTPS.
+- **UDM Pro** handles NAT, firewall and DNS for the LAN. Clients reach the Gateway at `192.168.1.71` over HTTPS; public tunnel traffic also passes through it.
 - **CoreDNS** (running in Docker on the Asustor NAS) serves the `*.lab.albertogalvez.com` zone; the UDM Pro forwards those queries to it and it resolves them to `192.168.1.71`.
 
 ## Edge: Gateway API + TLS
