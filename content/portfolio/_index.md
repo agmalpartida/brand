@@ -8,7 +8,7 @@ layout = "list"
 {{< hextra/hero-headline style="color: currentColor; margin-bottom: 2rem;" >}}>>> {{< /hextra/hero-headline >}}
 {{< hextra/hero-subtitle style="max-width: 72rem; width: 100%; margin: 0 auto 2rem auto;" >}} {{< /hextra/hero-subtitle >}}
   <div class="hx:flex hx:flex-wrap hx:justify-center hx:gap-4 hx:mt-4 hx:mb-6">
-    {{< hextra/hero-button icon="at-symbol" text="Open to collaborations" link="mailto:me@albertogalvez.com?subject=Collaboration%20inquiry" >}}
+    <!-- {{< hextra/hero-button icon="at-symbol" text="Open to collaborations" link="mailto:@.com?subject=Collaboration%20inquiry" >}} -->
   </div>
 {{< /hextra/hero-container >}}
 
